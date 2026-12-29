@@ -1,19 +1,1 @@
-// Veritabanından gelen tüm oyuncuları (gerçek + bot) sıralama fonksiyonu
-function siralamayiGuncelle(tumOyuncular, aktifSekme) {
-  let siraliListe = [...tumOyuncular];
 
-  if (aktifSekme === "iq") {
-    // IQ Seviyesi: Yüksek olan 1. olur
-    siraliListe.sort((a, b) => b.iq - a.iq);
-  } else if (aktifSekme === "sure") {
-    // En Hızlı Süre: Düşük saniye 1. olur (Emir K.'yı geçmek için < 15.2 sn gerekir)
-    siraliListe.sort((a, b) => a.sure - b.sure);
-  } else if (aktifSekme === "refleks") {
-    // En İyi Refleks: Düşük ms 1. olur
-    siraliListe.sort((a, b) => a.refleks - b.refleks);
-  }
-
-  // İlk 3 kişiyi podyuma (Altın, Gümüş, Bronz), diğerlerini #4, #5 diye aşağıya yazdır
-  podyumuCiz(siraliListe.slice(0, 3));
-  altListeyiCiz(siraliListe.slice(3, 10));
-}
