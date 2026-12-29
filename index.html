@@ -29,22 +29,29 @@ p{color:var(--mut);font-size:.89rem;line-height:1.45;margin:0 0 12px}
 .tz-wait{background:#b91c1c;color:#fff}.tz-now{background:#16a34a;color:#fff}.tz-idle{background:#0f172a;border:2px dashed var(--brd);color:var(--mut)}
 .color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .c-tile{height:70px;border-radius:13px;cursor:pointer}
-.num-box{font-size:2.1rem;font-weight:900;letter-spacing:5px;background:#0f172a;padding:18px;border-radius:15px;margin:14px 0;border:1px solid var(--brd)}
+.mat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:300px;margin:14px auto}
+.m-tile{height:62px;border-radius:12px;background:#0f172a;border:1px solid var(--brd);cursor:pointer;transition:background .15s}
+.m-tile.lit{background:var(--pri);border-color:#93c5fd;box-shadow:0 0 14px rgba(59,130,246,.6)}
+.m-tile.hit{background:var(--ok);border-color:#86efac}
+.m-tile.miss{background:var(--bad)}
+.num-box{font-size:2rem;font-weight:900;letter-spacing:4px;background:#0f172a;padding:18px;border-radius:15px;margin:14px 0;border:1px solid var(--brd)}
 .inp{width:100%;padding:13px;border-radius:12px;border:2px solid var(--pri);background:#0f172a;color:#fff;font-size:1.35rem;text-align:center;font-weight:800;letter-spacing:3px;outline:none}
 .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .opt-btn{padding:14px;border-radius:13px;border:1px solid var(--brd);background:#0f172a;color:#fff;font-size:1.12rem;font-weight:800;cursor:pointer}
-.stroop-word{font-size:2.5rem;font-weight:900;padding:20px;background:#0f172a;border-radius:16px;margin:14px 0;border:1px solid var(--brd);letter-spacing:2px}
+.stroop-word{font-size:2.4rem;font-weight:900;padding:18px;background:#0f172a;border-radius:16px;margin:12px 0;border:1px solid var(--brd);letter-spacing:2px}
+.dir-rule{font-size:1.05rem;font-weight:900;padding:8px 14px;border-radius:10px;display:inline-block;margin-bottom:6px}
+.dir-arrow{font-size:4.2rem;line-height:1;background:#0f172a;padding:22px;border-radius:16px;margin:10px 0;border:1px solid var(--brd)}
 .iq-num{font-size:3.5rem;font-weight:900;color:var(--ok);line-height:1;margin:6px 0}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
-.stat{background:#0f172a;padding:9px 6px;border-radius:11px;border:1px solid var(--brd)}
-.stat small{color:var(--mut);font-size:.72rem;display:block}
-.stat b{font-size:.9rem;margin-top:3px;display:block}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.stat{background:#0f172a;padding:8px 4px;border-radius:11px;border:1px solid var(--brd)}
+.stat small{color:var(--mut);font-size:.68rem;display:block}
+.stat b{font-size:.84rem;margin-top:3px;display:block}
 .lb-box{background:#0f172a;border:1px solid var(--brd);border-radius:16px;padding:12px;margin-top:14px;text-align:left}
 .lb-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}
 .lb-tab{background:var(--card);border:1px solid var(--brd);color:var(--mut);padding:7px 2px;border-radius:9px;font-size:.71rem;font-weight:800;cursor:pointer;text-align:center}
 .lb-tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
 .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;text-align:center}
-.pod{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:8px 4px;cursor:pointer;transition:transform .2s}
+.pod{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:8px 4px;cursor:pointer}
 .pod-1{border-color:#f59e0b;background:linear-gradient(180deg,rgba(245,158,11,.15),var(--card))}
 .pod-2{border-color:#94a3b8}.pod-3{border-color:#b45309}
 .lb-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:10px;font-size:.84rem;border-bottom:1px solid #1e293b;cursor:pointer}
@@ -73,30 +80,30 @@ footer{text-align:center;padding:16px;color:var(--mut);font-size:.8rem}
 <div class="box" id="sStart">
   <div class="rival-banner" id="rivalBanner"></div>
   <h1>81 İl Türkiye IQ & Şehir Ligi</h1>
-  <p>5 aşamalı testi tamamla; şehrini temsil ederek 260 IQ tavanlı bireysel ligde ve <b>81 İl Şehir Savaşında</b> zirveye oyna!</p>
+  <p>8 aşamalı zeka maratonunu tamamla; şehrini temsil ederek 260 IQ tavanlı bireysel ligde ve <b>81 İl Şehir Savaşında</b> zirveye oyna!</p>
   <div class="inp-row">
     <input id="playerName" class="name-inp" placeholder="Adın (Örn: Mehmet)" maxlength="15">
     <select id="playerCity" class="city-sel"></select>
   </div>
-  <button class="go" id="startBtn">🚀 Arenaya Gir (Süreyi Başlat)</button>
+  <button class="go" id="startBtn">🚀 Arenaya Gir (8 Aşamayı Başlat)</button>
   <div class="lb-box" id="homeLb"></div>
 </div>
 
 <div class="box" id="s1" style="display:none">
-  <h2 style="margin:0 0 6px">1/5: Refleks Hızı</h2>
+  <h2 style="margin:0 0 6px">1/8: Refleks Hızı</h2>
   <p style="margin-bottom:8px">Kırmızı kutu <b>YEŞİL</b> olduğu an dokun!</p>
   <div class="tap-zone tz-idle" id="tapZone">Başlamak İçin Dokun</div>
   <div id="r1Info" style="font-weight:700;color:var(--wrn)"></div>
 </div>
 
 <div class="box" id="s2" style="display:none">
-  <h2 style="margin:0 0 6px">2/5: Kartal Gözü</h2>
+  <h2 style="margin:0 0 6px">2/8: Kartal Gözü</h2>
   <p style="margin-bottom:4px">Farklı tondaki kutuyu bul! (<span id="cRound">1</span>/3)</p>
   <div class="color-grid" id="cGrid"></div>
 </div>
 
 <div class="box" id="s3" style="display:none">
-  <h2 style="margin:0 0 6px">3/5: Anlık Hafıza</h2>
+  <h2 style="margin:0 0 6px">3/8: Anlık Hafıza</h2>
   <p id="memSub">6 haneli sayıyı aklında tut (3 saniye)...</p>
   <div class="num-box" id="memNum">------</div>
   <div id="memInputWrap" style="display:none">
@@ -106,30 +113,58 @@ footer{text-align:center;padding:16px;color:var(--mut);font-size:.8rem}
 </div>
 
 <div class="box" id="s4" style="display:none">
-  <h2 style="margin:0 0 6px">4/5: Hızlı Matematik</h2>
+  <h2 style="margin:0 0 6px">4/8: Hızlı Matematik</h2>
   <p>Süre: <b id="mathTime" style="color:var(--wrn)">10</b> sn • Soru: <span id="mathIdx">1</span>/3</p>
   <div class="num-box" id="mathQ" style="letter-spacing:1px">12 + 15 = ?</div>
   <div class="opt-grid" id="mathOpts"></div>
 </div>
 
 <div class="box" id="s5" style="display:none">
-  <h2 style="margin:0 0 6px">5/5: Renk Tuzağı</h2>
+  <h2 style="margin:0 0 6px">5/8: Renk Tuzağı</h2>
   <p>Kelimeye değil, <b>YAZININ RENGİNE</b> bas! (<span id="stIdx">1</span>/4)</p>
   <div class="stroop-word" id="stroopWord">KIRMIZI</div>
   <div class="opt-grid" id="stroopOpts"></div>
 </div>
 
+<div class="box" id="s6" style="display:none">
+  <h2 style="margin:0 0 6px">6/8: Mantık & Örüntü</h2>
+  <p>Sayı dizisindeki kuralı bul ve sıradakini seç! (<span id="patIdx">1</span>/3)</p>
+  <div class="num-box" id="patQ" style="letter-spacing:1px;font-size:1.7rem">2, 6, 12, 20, ?</div>
+  <div class="opt-grid" id="patOpts"></div>
+</div>
+
+<div class="box" id="s7" style="display:none">
+  <h2 style="margin:0 0 6px">7/8: Görsel Matris Hafızası</h2>
+  <p id="matSub">Mavi yanan 5 kutuyu aklında tut (2.2 saniye)...</p>
+  <div class="mat-grid" id="matGrid"></div>
+</div>
+
+<div class="box" id="s8" style="display:none">
+  <h2 style="margin:0 0 6px">8/8: Ters Yön Tuzağı</h2>
+  <div class="dir-rule" id="dirRule" style="background:#15803d;color:#fff">AYNISINA BAS</div>
+  <div class="dir-arrow" id="dirArrow">⬆️</div>
+  <p>Soru: <span id="dirIdx">1</span>/4</p>
+  <div class="opt-grid">
+    <button class="opt-btn" onclick="ansDir('UP')">⬆️ YUKARI</button>
+    <button class="opt-btn" onclick="ansDir('DOWN')">⬇️ AŞAĞI</button>
+    <button class="opt-btn" onclick="ansDir('LEFT')">⬅️ SOL</button>
+    <button class="opt-btn" onclick="ansDir('RIGHT')">➡️ SAĞ</button>
+  </div>
+</div>
+
 <div class="box" id="sRes" style="display:none">
   <div style="font-size:.85rem;font-weight:700;color:var(--mut)" id="resHeader">HESAPLANAN IQ SEVİYEN</div>
-  <div class="iq-num" id="finalIq">184 IQ</div>
+  <div class="iq-num" id="finalIq">214 IQ</div>
   <div id="rankTxt" style="font-weight:700;color:var(--pri);margin-bottom:10px;font-size:.9rem"></div>
   <div class="stat-grid">
-    <div class="stat"><small>Toplam Süre</small><b id="stSec">-</b></div>
+    <div class="stat"><small>Süre</small><b id="stSec">-</b></div>
     <div class="stat"><small>Refleks</small><b id="stRef">-</b></div>
     <div class="stat"><small>Beyin Yaşı</small><b id="stAge">-</b></div>
     <div class="stat"><small>Göz</small><b id="stEye">-</b></div>
     <div class="stat"><small>Hafıza</small><b id="stMem">-</b></div>
-    <div class="stat"><small>Mat + Renk</small><b id="stMR">-</b></div>
+    <div class="stat"><small>Mat+Renk</small><b id="stMR">-</b></div>
+    <div class="stat"><small>Örüntü</small><b id="stPat">-</b></div>
+    <div class="stat"><small>Matris+Yön</small><b id="stMD">-</b></div>
   </div>
   <div class="lb-box" id="resLb"></div>
   <button class="st-btn" id="storyBtn">📸 Sıralama Kartını Kaydet (Story / Durum)</button>
@@ -155,7 +190,7 @@ footer{text-align:center;padding:16px;color:var(--mut);font-size:.8rem}
 </footer>
 <script>
 const $=id=>document.getElementById(id);
-const show=id=>['sStart','s1','s2','s3','s4','s5','sRes'].forEach(x=>$(x).style.display=x===id?'block':'none');
+const show=id=>['sStart','s1','s2','s3','s4','s5','s6','s7','s8','sRes'].forEach(x=>$(x).style.display=x===id?'block':'none');
 
 const iller=["Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"];
 const citySel=$('playerCity');
@@ -190,16 +225,16 @@ const botNames=[
 ];
 
 const defaultBoard=[
-  {name:'Kerem T.',city:'İzmir',iq:238,sec:15.4,ref:198},
-  {name:'Zeynep A.',city:'Ankara',iq:226,sec:16.2,ref:212},
-  {name:'Emir K.',city:'İstanbul',iq:214,sec:17.1,ref:225},
-  {name:'Elif S.',city:'Bursa',iq:198,sec:18.3,ref:241},
-  {name:'Burak Y.',city:'Antalya',iq:184,sec:19.5,ref:260},
-  {name:'Selin D.',city:'Trabzon',iq:172,sec:20.8,ref:278}
+  {name:'Kerem T.',city:'İzmir',iq:238,sec:24.4,ref:198},
+  {name:'Zeynep A.',city:'Ankara',iq:226,sec:25.2,ref:212},
+  {name:'Emir K.',city:'İstanbul',iq:214,sec:26.1,ref:225},
+  {name:'Elif S.',city:'Bursa',iq:198,sec:27.3,ref:241},
+  {name:'Burak Y.',city:'Antalya',iq:184,sec:28.5,ref:260},
+  {name:'Selin D.',city:'Trabzon',iq:172,sec:29.8,ref:278}
 ];
 
-let board=JSON.parse(localStorage.getItem('ba_board_v4')||'null')||defaultBoard;
-let cityStats=JSON.parse(localStorage.getItem('ba_cities_v1')||'null')||{
+let board=JSON.parse(localStorage.getItem('ba_board_v5')||'null')||defaultBoard;
+let cityStats=JSON.parse(localStorage.getItem('ba_cities_v2')||'null')||{
   'İstanbul':{pts:1840,count:9,best:214},
   'Ankara':{pts:1620,count:8,best:226},
   'İzmir':{pts:1490,count:7,best:238},
@@ -213,7 +248,7 @@ function addCityScore(city,iq){
   cityStats[city].pts+=iq;
   cityStats[city].count+=1;
   if(iq>cityStats[city].best)cityStats[city].best=iq;
-  localStorage.setItem('ba_cities_v1',JSON.stringify(cityStats));
+  localStorage.setItem('ba_cities_v2',JSON.stringify(cityStats));
 }
 
 function getSortedCities(){
@@ -227,11 +262,11 @@ function getSortedCities(){
   })).sort((a,b)=>b.pts-a.pts||b.avg-a.avg);
 }
 
-let lbSort='iq',myLastEntry=null,lastLiveMsg='⚡ Canlı sunucu aktif • 81 İl Şehir Savaşı başladı';
+let lbSort='iq',myLastEntry=null,lastLiveMsg='⚡ Canlı sunucu aktif • 8 Aşamalı Maraton başladı';
 
 const urlP=new URLSearchParams(location.search);
 if(urlP.get('rakip')){
-  const rName=urlP.get('rakip'),rIq=+urlP.get('iq')||185,rSec=+urlP.get('sure')||18.0,rCity=urlP.get('sehir')||'İstanbul',rRef=+urlP.get('ref')||230;
+  const rName=urlP.get('rakip'),rIq=+urlP.get('iq')||185,rSec=+urlP.get('sure')||27.0,rCity=urlP.get('sehir')||'İstanbul',rRef=+urlP.get('ref')||230;
   $('rivalBanner').style.display='block';
   $('rivalBanner').textContent=`🔥 ${rName} (${rCity}) sana meydan okudu! (${rIq} IQ • ${rSec} sn)`;
   if(!board.some(x=>x.name===rName&&x.iq===rIq)){board.push({name:rName,city:rCity,iq:rIq,sec:rSec,ref:rRef});addCityScore(rCity,rIq);}
@@ -248,7 +283,7 @@ function getSortedBoard(){
 function runBotSimulation(){
   const sortedNow=getSortedBoard();
   const topIq=sortedNow[0]?.iq||230;
-  const topSec=sortedNow[0]?.sec||15.5;
+  const topSec=sortedNow[0]?.sec||24.5;
   const topRef=sortedNow[0]?.ref||200;
 
   const candidates=botNames.filter(n=>!myLastEntry||n!==myLastEntry.name);
@@ -260,12 +295,12 @@ function runBotSimulation(){
 
   if(takeLead){
     newIq=topIq>=260?260:Math.min(260,topIq+Math.floor(1+Math.random()*5));
-    newSec=+(Math.max(11.2,topSec-(0.1+Math.random()*0.4))).toFixed(1);
+    newSec=+(Math.max(19.5,topSec-(0.1+Math.random()*0.4))).toFixed(1);
     newRef=Math.max(145,topRef-Math.floor(2+Math.random()*8));
     lastLiveMsg=`🔥 YENİ LİDER: ${bName} (${bCity}) • ${newIq} IQ!`;
   }else{
-    newIq=Math.floor(155+Math.random()*85);
-    newSec=+(14.5+Math.random()*8.5).toFixed(1);
+    newIq=Math.floor(160+Math.random()*85);
+    newSec=+(23.5+Math.random()*9.5).toFixed(1);
     newRef=Math.floor(185+Math.random()*110);
     lastLiveMsg=`🏙️ ${bCity} +${newIq} puan kazandı (${bName})`;
   }
@@ -283,7 +318,7 @@ function runBotSimulation(){
   if(board.length>25)board=getSortedBoard().slice(0,25);
   addCityScore(bCity,newIq);
 
-  localStorage.setItem('ba_board_v4',JSON.stringify(board));
+  localStorage.setItem('ba_board_v5',JSON.stringify(board));
   if($('sStart').style.display!=='none')renderLb('homeLb');
   if($('sRes').style.display==='block')renderLb('resLb');
 }
@@ -373,13 +408,13 @@ function renderLb(targetId){
 window.setSort=mode=>{lbSort=mode;renderLb('homeLb');if($('sRes').style.display==='block')renderLb('resLb')};
 renderLb('homeLb');
 
-let pName='Oyuncu',pCity='İstanbul',gameStart=0,totalSec=20,refMs=400,eyeScore=0,memScore=0,mathScore=0,stroopScore=0,tState='idle',tTimer=null,tStart=0;
+let pName='Oyuncu',pCity='İstanbul',gameStart=0,totalSec=28,refMs=400,eyeScore=0,memScore=0,mathScore=0,stroopScore=0,patScore=0,matScore=0,dirScore=0,tState='idle',tTimer=null,tStart=0;
 
 $('startBtn').onclick=()=>{
   pName=$('playerName').value.trim()||'Oyuncu';
   pCity=$('playerCity').value;
   gameStart=performance.now();
-  beep(520,0.1);show('s1');$('stepTxt').textContent='1 / 5';
+  beep(520,0.1);show('s1');$('stepTxt').textContent='1 / 8';
   tState='idle';$('tapZone').className='tap-zone tz-idle';$('tapZone').textContent='Başlamak İçin Dokun';$('r1Info').textContent='';
 };
 
@@ -393,12 +428,12 @@ $('tapZone').onclick=()=>{
     refMs=Math.round(performance.now()-tStart);tState='done';beep(880,0.15);
     $('tapZone').className='tap-zone tz-idle';$('tapZone').textContent=`⚡ ${refMs} ms!`;
     $('r1Info').textContent=refMs<250?'İnanılmaz hız!':refMs<340?'Gayet iyi refleks!':'Biraz yavaş kaldın :)';
-    setTimeout(startStage2,900);
+    setTimeout(startStage2,850);
   }
 };
 
 let cRound=1;
-function startStage2(){show('s2');$('stepTxt').textContent='2 / 5';eyeScore=0;cRound=1;nextColorRound();}
+function startStage2(){show('s2');$('stepTxt').textContent='2 / 8';eyeScore=0;cRound=1;nextColorRound();}
 function nextColorRound(){
   $('cRound').textContent=cRound;const g=$('cGrid');g.innerHTML='';
   const h=Math.floor(Math.random()*360),l=45,diff=18-(cRound*4),odd=Math.floor(Math.random()*9);
@@ -411,7 +446,7 @@ function nextColorRound(){
 
 let targetCode='';
 function startStage3(){
-  show('s3');$('stepTxt').textContent='3 / 5';targetCode=String(Math.floor(100000+Math.random()*900000));
+  show('s3');$('stepTxt').textContent='3 / 8';targetCode=String(Math.floor(100000+Math.random()*900000));
   $('memNum').style.display='block';$('memNum').textContent=targetCode;$('memInputWrap').style.display='none';$('memInp').value='';
   $('memSub').textContent='6 haneli sayıyı aklında tut (3 saniye)...';
   setTimeout(()=>{$('memNum').style.display='none';$('memInputWrap').style.display='block';$('memSub').textContent='Az önce gördüğün 6 haneli sayıyı yaz:';$('memInp').focus();},3000);
@@ -424,7 +459,7 @@ $('memOkBtn').onclick=()=>{
 
 let mIdx=1,mTimer=null,mSec=10;
 function startStage4(){
-  show('s4');$('stepTxt').textContent='4 / 5';mathScore=0;mIdx=1;mSec=10;$('mathTime').textContent=mSec;
+  show('s4');$('stepTxt').textContent='4 / 8';mathScore=0;mIdx=1;mSec=10;$('mathTime').textContent=mSec;
   clearInterval(mTimer);
   mTimer=setInterval(()=>{mSec--;$('mathTime').textContent=mSec;if(mSec<=0){clearInterval(mTimer);startStage5();}},1000);
   nextMathQ();
@@ -444,7 +479,7 @@ function nextMathQ(){
 
 let stIdx=1;
 const colors=[{n:'KIRMIZI',c:'#ef4444'},{n:'MAVİ',c:'#3b82f6'},{n:'YEŞİL',c:'#22c55e'},{n:'SARI',c:'#eab308'}];
-function startStage5(){show('s5');$('stepTxt').textContent='5 / 5';stroopScore=0;stIdx=1;nextStroop();}
+function startStage5(){show('s5');$('stepTxt').textContent='5 / 8';stroopScore=0;stIdx=1;nextStroop();}
 function nextStroop(){
   $('stIdx').textContent=stIdx;
   const wordObj=colors[Math.floor(Math.random()*4)];
@@ -454,23 +489,99 @@ function nextStroop(){
   const box=$('stroopOpts');box.innerHTML='';
   colors.forEach(col=>{
     const bBtn=document.createElement('button');bBtn.className='opt-btn';bBtn.textContent=col.n;
-    bBtn.onclick=()=>{if(col.n===inkObj.n){stroopScore++;beep(800,0.1)}else beep(220,0.15,'sawtooth');if(stIdx<4){stIdx++;nextStroop();}else calcFinal();};
+    bBtn.onclick=()=>{if(col.n===inkObj.n){stroopScore++;beep(800,0.1)}else beep(220,0.15,'sawtooth');if(stIdx<4){stIdx++;nextStroop();}else startStage6();};
     box.appendChild(bBtn);
   });
 }
 
-let finalIqVal=180,finalAgeVal=20;
+let patIdx=1;
+const patterns=[
+  {q:'2, 6, 12, 20, ?',a:30,o:[28,30,32,36]},
+  {q:'3, 6, 12, 24, ?',a:48,o:[36,42,48,54]},
+  {q:'1, 4, 9, 16, ?',a:25,o:[20,24,25,32]},
+  {q:'5, 11, 23, 47, ?',a:95,o:[71,85,95,99]},
+  {q:'81, 27, 9, 3, ?',a:1,o:[0,1,2,3]},
+  {q:'4, 7, 13, 25, ?',a:49,o:[37,43,49,51]}
+];
+let selPatterns=[];
+function startStage6(){
+  show('s6');$('stepTxt').textContent='6 / 8';patScore=0;patIdx=1;
+  selPatterns=[...patterns].sort(()=>Math.random()-.5).slice(0,3);
+  nextPattern();
+}
+function nextPattern(){
+  $('patIdx').textContent=patIdx;
+  const cur=selPatterns[patIdx-1];
+  $('patQ').textContent=cur.q;
+  const box=$('patOpts');box.innerHTML='';
+  [...cur.o].sort(()=>Math.random()-.5).forEach(v=>{
+    const bBtn=document.createElement('button');bBtn.className='opt-btn';bBtn.textContent=v;
+    bBtn.onclick=()=>{if(v===cur.a){patScore++;beep(780,0.1)}else beep(220,0.15,'sawtooth');if(patIdx<3){patIdx++;nextPattern();}else startStage7();};
+    box.appendChild(bBtn);
+  });
+}
+
+let matTargets=[],matClicks=0,matReady=false;
+function startStage7(){
+  show('s7');$('stepTxt').textContent='7 / 8';matScore=0;matClicks=0;matReady=false;
+  $('matSub').textContent='Mavi yanan 5 kutuyu aklında tut (2.2 saniye)...';
+  const g=$('matGrid');g.innerHTML='';
+  const idxs=[...Array(16).keys()].sort(()=>Math.random()-.5);
+  matTargets=idxs.slice(0,5);
+  for(let i=0;i<16;i++){
+    const d=document.createElement('div');
+    d.className='m-tile'+(matTargets.includes(i)?' lit':'');
+    d.onclick=()=>{
+      if(!matReady||d.dataset.used)return;
+      d.dataset.used='1';matClicks++;
+      if(matTargets.includes(i)){d.classList.add('hit');matScore++;beep(820,0.08);}
+      else{d.classList.add('miss');beep(200,0.15,'sawtooth');}
+      if(matClicks>=5){matReady=false;setTimeout(startStage8,550);}
+    };
+    g.appendChild(d);
+  }
+  setTimeout(()=>{
+    document.querySelectorAll('.m-tile').forEach(el=>el.classList.remove('lit'));
+    $('matSub').textContent='Az önce yanan 5 kutuya dokun!';
+    matReady=true;
+  },2200);
+}
+
+let dirIdx=1,curDir='UP',curInvert=false;
+const dirMap={UP:'⬆️',DOWN:'⬇️',LEFT:'⬅️',RIGHT:'➡️'};
+const oppMap={UP:'DOWN',DOWN:'UP',LEFT:'RIGHT',RIGHT:'LEFT'};
+function startStage8(){show('s8');$('stepTxt').textContent='8 / 8';dirScore=0;dirIdx=1;nextDir();}
+function nextDir(){
+  $('dirIdx').textContent=dirIdx;
+  const keys=['UP','DOWN','LEFT','RIGHT'];
+  curDir=keys[Math.floor(Math.random()*4)];
+  curInvert=Math.random()<0.55;
+  const rEl=$('dirRule');
+  rEl.textContent=curInvert?'⚠️ TERSİNE BAS!':'✅ AYNISINA BAS!';
+  rEl.style.background=curInvert?'#b91c1c':'#15803d';
+  $('dirArrow').textContent=dirMap[curDir];
+}
+window.ansDir=choice=>{
+  const expected=curInvert?oppMap[curDir]:curDir;
+  if(choice===expected){dirScore++;beep(850,0.09);}else beep(210,0.15,'sawtooth');
+  if(dirIdx<4){dirIdx++;nextDir();}else calcFinal();
+};
+
+let finalIqVal=195,finalAgeVal=19;
 function calcFinal(){
   totalSec=+((performance.now()-gameStart)/1000).toFixed(1);
   show('sRes');$('stepTxt').textContent='Sıralama';
 
-  let iq=115;
-  if(refMs<210)iq+=28;else if(refMs<260)iq+=20;else if(refMs<330)iq+=12;else iq+=5;
-  iq+=(eyeScore*10);
-  if(memScore===100)iq+=25;else if(memScore===50)iq+=12;
-  iq+=(mathScore*12);
-  iq+=(stroopScore*8);
-  if(totalSec<16)iq+=16;else if(totalSec<20)iq+=10;else if(totalSec<25)iq+=5;
+  let iq=110;
+  if(refMs<210)iq+=22;else if(refMs<260)iq+=16;else if(refMs<330)iq+=10;else iq+=4;
+  iq+=(eyeScore*7);
+  if(memScore===100)iq+=18;else if(memScore===50)iq+=9;
+  iq+=(mathScore*8);
+  iq+=(stroopScore*6);
+  iq+=(patScore*8);
+  iq+=(matScore*5);
+  iq+=(dirScore*6);
+  if(totalSec<26)iq+=14;else if(totalSec<33)iq+=8;else if(totalSec<40)iq+=4;
 
   finalIqVal=Math.max(100,Math.min(260,iq));
   finalAgeVal=Math.max(14,Math.min(55,Math.round(50-(finalIqVal-100)*0.22)));
@@ -479,7 +590,7 @@ function calcFinal(){
   board=board.filter(x=>x.name!==pName);
   board.push(myLastEntry);
   addCityScore(pCity,finalIqVal);
-  localStorage.setItem('ba_board_v4',JSON.stringify(board));
+  localStorage.setItem('ba_board_v5',JSON.stringify(board));
   renderLb('resLb');renderLb('homeLb');
 
   beep(523,0.1);setTimeout(()=>beep(659,0.1),110);setTimeout(()=>beep(784,0.22),220);
@@ -495,10 +606,12 @@ function calcFinal(){
   $('stEye').textContent=eyeScore+'/3';
   $('stMem').textContent=memScore===100?'Tam':memScore===50?'Yarım':'0';
   $('stMR').textContent=(mathScore+stroopScore)+'/7';
+  $('stPat').textContent=patScore+'/3';
+  $('stMD').textContent=(matScore+dirScore)+'/9';
 
   $('waBtn').onclick=()=>{
     const shareUrl=`${location.origin}${location.pathname}?rakip=${encodeURIComponent(pName)}&sehir=${encodeURIComponent(pCity)}&iq=${finalIqVal}&sure=${totalSec}&ref=${refMs}`;
-    const t=encodeURIComponent(`🧠 Beyin Arenası 81 İl Türkiye Liginde ${finalIqVal} IQ ile ${rankPos}. sıraya girdim ve ${pCity} şehrini ${cityRank}. sıraya taşıdım!\nBakalım beni geçebilecek misin:\n${shareUrl}`);
+    const t=encodeURIComponent(`🧠 Beyin Arenası 8 Aşamalı Türkiye Liginde ${finalIqVal} IQ ile ${rankPos}. sıraya girdim ve ${pCity} şehrini ${cityRank}. sıraya taşıdım!\nBakalım beni geçebilecek misin:\n${shareUrl}`);
     window.open('https://wa.me');
   };
 }
@@ -519,7 +632,7 @@ $('storyBtn').onclick=()=>{
   ctx.fillText(`⏱️ Süre: ${totalSec} sn   •   🏅 ${getTier(finalIqVal)}`,360,505);
   ctx.fillStyle='#f8fafc';ctx.font='bold 30px sans-serif';
   ctx.fillText(`⚡ Refleks: ${refMs} ms   •   🧠 Beyin Yaşı: ${finalAgeVal}`,360,595);
-  ctx.fillText(`👁️ Göz: ${eyeScore}/3   •   🧮 Mat+Renk: ${mathScore+stroopScore}/7`,360,655);
+  ctx.fillText(`🧩 Örüntü: ${patScore}/3   •   🟦 Matris+Yön: ${matScore+dirScore}/9`,360,655);
   ctx.fillStyle='#3b82f6';ctx.fillRect(110,770,500,80);
   ctx.fillStyle='#ffffff';ctx.font='bold 30px sans-serif';
   ctx.fillText('Beni Geçebilir Misin? Test Et!',360,820);
