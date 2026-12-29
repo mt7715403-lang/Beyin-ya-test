@@ -23,6 +23,7 @@ p{color:var(--mut);font-size:.89rem;line-height:1.45;margin:0 0 12px}
 .city-sel{flex:1.4;padding:12px 8px;border-radius:12px;border:2px solid var(--brd);background:#0f172a;color:#fff;font-size:.9rem;font-weight:700;outline:none;min-width:0}
 .name-inp:focus,.city-sel:focus{border-color:var(--pri)}
 .go{width:100%;padding:14px;border-radius:13px;border:none;background:var(--pri);color:#fff;font-size:1.02rem;font-weight:800;cursor:pointer;margin-top:4px}
+.daily-btn{width:100%;padding:13px;border-radius:13px;border:1px solid #f59e0b;background:linear-gradient(135deg,#b45309,#d97706);color:#fff;font-size:.96rem;font-weight:800;cursor:pointer;margin-top:8px}
 .wa{width:100%;padding:14px;border-radius:13px;border:none;background:var(--ok);color:#fff;font-size:1rem;font-weight:800;cursor:pointer;margin-top:8px}
 .st-btn{width:100%;padding:13px;border-radius:13px;border:none;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;font-size:.96rem;font-weight:800;cursor:pointer;margin-top:8px}
 .tap-zone{height:190px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;cursor:pointer;margin:10px 0}
@@ -39,9 +40,11 @@ p{color:var(--mut);font-size:.89rem;line-height:1.45;margin:0 0 12px}
 .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .opt-btn{padding:14px;border-radius:13px;border:1px solid var(--brd);background:#0f172a;color:#fff;font-size:1.12rem;font-weight:800;cursor:pointer}
 .stroop-word{font-size:2.4rem;font-weight:900;padding:18px;background:#0f172a;border-radius:16px;margin:12px 0;border:1px solid var(--brd);letter-spacing:2px}
-.dir-rule{font-size:1.05rem;font-weight:900;padding:8px 14px;border-radius:10px;display:inline-block;margin-bottom:6px}
+.dir-rule{font-size:1.05rem;font-weight:900;padding:8px 14px;border-radius:10px;display:inline-block;margin-bottom:6px;color:#fff}
 .dir-arrow{font-size:4.2rem;line-height:1;background:#0f172a;padding:22px;border-radius:16px;margin:10px 0;border:1px solid var(--brd)}
 .iq-num{font-size:3.5rem;font-weight:900;color:var(--ok);line-height:1;margin:6px 0}
+.duel-card{display:none;background:#0f172a;border:2px solid #f59e0b;border-radius:14px;padding:12px;margin:10px 0}
+.duel-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:8px}
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
 .stat{background:#0f172a;padding:8px 4px;border-radius:11px;border:1px solid var(--brd)}
 .stat small{color:var(--mut);font-size:.68rem;display:block}
@@ -64,10 +67,12 @@ p{color:var(--mut);font-size:.89rem;line-height:1.45;margin:0 0 12px}
 .live-feed{font-size:.74rem;color:#93c5fd;background:#172554;padding:6px 10px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99;align-items:center;justify-content:center;padding:16px}
 .mdl{background:var(--card);border:1px solid var(--pri);border-radius:18px;padding:20px;max-width:350px;width:100%;text-align:center}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:120}
 footer{text-align:center;padding:16px;color:var(--mut);font-size:.8rem}
 </style>
 </head>
 <body>
+<canvas id="confetti"></canvas>
 <div class="wrap">
 <header>
   <div class="logo">🧠 Beyin <b>Arenası</b></div>
@@ -80,12 +85,13 @@ footer{text-align:center;padding:16px;color:var(--mut);font-size:.8rem}
 <div class="box" id="sStart">
   <div class="rival-banner" id="rivalBanner"></div>
   <h1>81 İl Türkiye IQ & Şehir Ligi</h1>
-  <p>8 aşamalı zeka maratonunu tamamla; şehrini temsil ederek 260 IQ tavanlı bireysel ligde ve <b>81 İl Şehir Savaşında</b> zirveye oyna!</p>
+  <p>8 aşamalı maratonu tamamla; bireysel ligde ve <b>81 İl Şehir Savaşında</b> zirveye oyna!</p>
   <div class="inp-row">
     <input id="playerName" class="name-inp" placeholder="Adın (Örn: Mehmet)" maxlength="15">
     <select id="playerCity" class="city-sel"></select>
   </div>
   <button class="go" id="startBtn">🚀 Arenaya Gir (8 Aşamayı Başlat)</button>
+  <button class="daily-btn" id="dailyBtn">📅 Günün Sınavı (Türkiye Ortak Sorular • Seri: <span id="streakTxt">0</span>🔥)</button>
   <div class="lb-box" id="homeLb"></div>
 </div>
 
@@ -141,10 +147,10 @@ footer{text-align:center;padding:16px;color:var(--mut);font-size:.8rem}
 
 <div class="box" id="s8" style="display:none">
   <h2 style="margin:0 0 6px">8/8: Ters Yön Tuzağı</h2>
-  <div class="dir-rule" id="dirRule" style="background:#15803d;color:#fff">AYNISINA BAS</div>
+  <div class="dir-rule" id="dirRule">AYNISINA BAS</div>
   <div class="dir-arrow" id="dirArrow">⬆️</div>
-  <p>Soru: <span id="dirIdx">1</span>/4</p>
-  <div class="opt-grid">
+  <p style="margin:4px 0">Soru: <span id="dirIdx">1</span>/4</p>
+  <div class="opt-grid" id="dirOpts">
     <button class="opt-btn" onclick="ansDir('UP')">⬆️ YUKARI</button>
     <button class="opt-btn" onclick="ansDir('DOWN')">⬇️ AŞAĞI</button>
     <button class="opt-btn" onclick="ansDir('LEFT')">⬅️ SOL</button>
@@ -155,7 +161,11 @@ footer{text-align:center;padding:16px;color:var(--mut);font-size:.8rem}
 <div class="box" id="sRes" style="display:none">
   <div style="font-size:.85rem;font-weight:700;color:var(--mut)" id="resHeader">HESAPLANAN IQ SEVİYEN</div>
   <div class="iq-num" id="finalIq">214 IQ</div>
-  <div id="rankTxt" style="font-weight:700;color:var(--pri);margin-bottom:10px;font-size:.9rem"></div>
+  <div id="rankTxt" style="font-weight:700;color:var(--pri);margin-bottom:8px;font-size:.88rem"></div>
+  <div class="duel-card" id="duelCard">
+    <div style="font-weight:900;font-size:.95rem" id="duelTitle">⚔️ DÜELLO SONUCU</div>
+    <div class="duel-vs" id="duelVs"></div>
+  </div>
   <div class="stat-grid">
     <div class="stat"><small>Süre</small><b id="stSec">-</b></div>
     <div class="stat"><small>Refleks</small><b id="stRef">-</b></div>
@@ -168,7 +178,7 @@ footer{text-align:center;padding:16px;color:var(--mut);font-size:.8rem}
   </div>
   <div class="lb-box" id="resLb"></div>
   <button class="st-btn" id="storyBtn">📸 Sıralama Kartını Kaydet (Story / Durum)</button>
-  <button class="wa" id="waBtn">📲 Arkadaşına Meydan Oku (WhatsApp)</button>
+  <button class="wa" id="waBtn">⚔️ Aynı Sorularla Meydan Oku (WhatsApp)</button>
   <button class="go" id="retryBtn" style="background:#334155">🔄 Tekrar Dene</button>
 </div>
 </div>
@@ -177,7 +187,7 @@ footer{text-align:center;padding:16px;color:var(--mut);font-size:.8rem}
   <div style="font-size:2.4rem;margin-bottom:4px" id="mMedal">🥇</div>
   <h3 style="margin:0 0 4px" id="mName">Oyuncu</h3>
   <div style="color:var(--pri);font-weight:700;font-size:.85rem;margin-bottom:12px" id="mCityTier">İstanbul • Dahi</div>
-  <div class="stat-grid" style="margin:0 0 14px">
+  <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin:0 0 14px">
     <div class="stat"><small>IQ Puanı</small><b id="mIq" style="color:var(--ok)">-</b></div>
     <div class="stat"><small>Süre</small><b id="mSec">-</b></div>
     <div class="stat"><small>Refleks</small><b id="mRef">-</b></div>
@@ -192,6 +202,14 @@ footer{text-align:center;padding:16px;color:var(--mut);font-size:.8rem}
 const $=id=>document.getElementById(id);
 const show=id=>['sStart','s1','s2','s3','s4','s5','s6','s7','s8','sRes'].forEach(x=>$(x).style.display=x===id?'block':'none');
 
+// Sabit Şifreli Rastgele Sayı Üreteci (Günün Sınavı ve Düello İçin)
+let activeSeed=0,useSeed=false;
+function rng(){
+  if(!useSeed)return Math.random();
+  activeSeed=(activeSeed*9301+49297)%233280;
+  return activeSeed/233280;
+}
+
 const iller=["Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"];
 const citySel=$('playerCity');
 iller.forEach((il,idx)=>{
@@ -205,6 +223,7 @@ iller.forEach((il,idx)=>{
 let soundOn=true,audioCtx=null;
 $('sndBtn').onclick=()=>{soundOn=!soundOn;$('sndBtn').textContent=soundOn?'🔊':'🔇'};
 function beep(freq,dur=0.12,type='sine'){
+  if(navigator.vibrate&&freq>400)try{navigator.vibrate(25)}catch(e){}
   if(!soundOn)return;
   try{
     if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
@@ -213,6 +232,25 @@ function beep(freq,dur=0.12,type='sine'){
     g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
     o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);
   }catch(e){}
+}
+
+function fireConfetti(){
+  const c=$('confetti'),ctx=c.getContext('2d');
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  const cols=['#3b82f6','#22c55e','#f59e0b','#ec4899','#a855f7'];
+  const pcs=Array.from({length:75},()=>({
+    x:Math.random()*c.width,y:-20-Math.random()*150,
+    w:7+Math.random()*6,h:7+Math.random()*6,
+    vy:3+Math.random()*4,vx:-2+Math.random()*4,
+    col:cols[Math.floor(Math.random()*cols.length)]
+  }));
+  let frame=0;
+  function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pcs.forEach(p=>{p.x+=p.vx;p.y+=p.vy;ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,p.w,p.h);});
+    if(++frame<110)requestAnimationFrame(loop);else ctx.clearRect(0,0,c.width,c.height);
+  }
+  loop();
 }
 
 const getTier=iq=>iq>=240?'Efsanevi Zeka':iq>=210?'Üstün Dahi':iq>=180?'Dahi':iq>=150?'Keskin Zihin':iq>=125?'Hızlı Beyin':'Çaylak';
@@ -233,8 +271,8 @@ const defaultBoard=[
   {name:'Selin D.',city:'Trabzon',iq:172,sec:29.8,ref:278}
 ];
 
-let board=JSON.parse(localStorage.getItem('ba_board_v5')||'null')||defaultBoard;
-let cityStats=JSON.parse(localStorage.getItem('ba_cities_v2')||'null')||{
+let board=JSON.parse(localStorage.getItem('ba_board_v6')||'null')||defaultBoard;
+let cityStats=JSON.parse(localStorage.getItem('ba_cities_v3')||'null')||{
   'İstanbul':{pts:1840,count:9,best:214},
   'Ankara':{pts:1620,count:8,best:226},
   'İzmir':{pts:1490,count:7,best:238},
@@ -248,7 +286,7 @@ function addCityScore(city,iq){
   cityStats[city].pts+=iq;
   cityStats[city].count+=1;
   if(iq>cityStats[city].best)cityStats[city].best=iq;
-  localStorage.setItem('ba_cities_v2',JSON.stringify(cityStats));
+  localStorage.setItem('ba_cities_v3',JSON.stringify(cityStats));
 }
 
 function getSortedCities(){
@@ -262,14 +300,28 @@ function getSortedCities(){
   })).sort((a,b)=>b.pts-a.pts||b.avg-a.avg);
 }
 
-let lbSort='iq',myLastEntry=null,lastLiveMsg='⚡ Canlı sunucu aktif • 8 Aşamalı Maraton başladı';
+let streak=+(localStorage.getItem('ba_streak')||0);
+$('streakTxt').textContent=streak;
+
+let lbSort='iq',myLastEntry=null,lastLiveMsg='⚡ Canlı sunucu aktif • 8 Aşamalı Maraton';
+let rivalData=null;
 
 const urlP=new URLSearchParams(location.search);
 if(urlP.get('rakip')){
-  const rName=urlP.get('rakip'),rIq=+urlP.get('iq')||185,rSec=+urlP.get('sure')||27.0,rCity=urlP.get('sehir')||'İstanbul',rRef=+urlP.get('ref')||230;
+  rivalData={
+    name:urlP.get('rakip'),
+    iq:+urlP.get('iq')||185,
+    sec:+urlP.get('sure')||27.0,
+    city:urlP.get('sehir')||'İstanbul',
+    ref:+urlP.get('ref')||230,
+    seed:+urlP.get('seed')||0
+  };
   $('rivalBanner').style.display='block';
-  $('rivalBanner').textContent=`🔥 ${rName} (${rCity}) sana meydan okudu! (${rIq} IQ • ${rSec} sn)`;
-  if(!board.some(x=>x.name===rName&&x.iq===rIq)){board.push({name:rName,city:rCity,iq:rIq,sec:rSec,ref:rRef});addCityScore(rCity,rIq);}
+  $('rivalBanner').textContent=`⚔️ DÜELLO: ${rivalData.name} (${rivalData.city}) seni aynı sorularla kapışmaya çağırdı! (${rivalData.iq} IQ • ${rivalData.sec} sn)`;
+  if(!board.some(x=>x.name===rivalData.name&&x.iq===rivalData.iq)){
+    board.push({name:rivalData.name,city:rivalData.city,iq:rivalData.iq,sec:rivalData.sec,ref:rivalData.ref});
+    addCityScore(rivalData.city,rivalData.iq);
+  }
 }
 
 function getSortedBoard(){
@@ -318,13 +370,12 @@ function runBotSimulation(){
   if(board.length>25)board=getSortedBoard().slice(0,25);
   addCityScore(bCity,newIq);
 
-  localStorage.setItem('ba_board_v5',JSON.stringify(board));
+  localStorage.setItem('ba_board_v6',JSON.stringify(board));
   if($('sStart').style.display!=='none')renderLb('homeLb');
   if($('sRes').style.display==='block')renderLb('resLb');
 }
 
 setInterval(runBotSimulation,4500);
-
 window.openPlayerCard=idx=>{
   const p=getSortedBoard()[idx];if(!p)return;
   const medals=['🥇','🥈','🥉'];
@@ -408,20 +459,35 @@ function renderLb(targetId){
 window.setSort=mode=>{lbSort=mode;renderLb('homeLb');if($('sRes').style.display==='block')renderLb('resLb')};
 renderLb('homeLb');
 
-let pName='Oyuncu',pCity='İstanbul',gameStart=0,totalSec=28,refMs=400,eyeScore=0,memScore=0,mathScore=0,stroopScore=0,patScore=0,matScore=0,dirScore=0,tState='idle',tTimer=null,tStart=0;
+let pName='Oyuncu',pCity='İstanbul',gameStart=0,totalSec=28,refMs=400,eyeScore=0,memScore=0,mathScore=0,stroopScore=0,patScore=0,matScore=0,dirScore=0,tState='idle',tTimer=null,tStart=0,isDaily=false,currentRunSeed=0;
 
-$('startBtn').onclick=()=>{
+function launchGame(dailyMode){
+  isDaily=dailyMode;
   pName=$('playerName').value.trim()||'Oyuncu';
   pCity=$('playerCity').value;
+  if(dailyMode){
+    const d=new Date();
+    currentRunSeed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+    activeSeed=currentRunSeed;useSeed=true;
+  }else if(rivalData&&rivalData.seed){
+    currentRunSeed=rivalData.seed;
+    activeSeed=currentRunSeed;useSeed=true;
+  }else{
+    currentRunSeed=Math.floor(100000+Math.random()*899999);
+    activeSeed=currentRunSeed;useSeed=true;
+  }
   gameStart=performance.now();
-  beep(520,0.1);show('s1');$('stepTxt').textContent='1 / 8';
+  beep(520,0.1);show('s1');$('stepTxt').textContent=dailyMode?'📅 1/8':'1 / 8';
   tState='idle';$('tapZone').className='tap-zone tz-idle';$('tapZone').textContent='Başlamak İçin Dokun';$('r1Info').textContent='';
-};
+}
+
+$('startBtn').onclick=()=>launchGame(false);
+$('dailyBtn').onclick=()=>launchGame(true);
 
 $('tapZone').onclick=()=>{
   if(tState==='idle'){
     tState='wait';$('tapZone').className='tap-zone tz-wait';$('tapZone').textContent='BEKLE...';$('r1Info').textContent='';
-    tTimer=setTimeout(()=>{tState='now';tStart=performance.now();beep(780,0.08);$('tapZone').className='tap-zone tz-now';$('tapZone').textContent='ŞİMDİ DOKUN!'},1300+Math.random()*1800);
+    tTimer=setTimeout(()=>{tState='now';tStart=performance.now();beep(780,0.08);$('tapZone').className='tap-zone tz-now';$('tapZone').textContent='ŞİMDİ DOKUN!'},1300+rng()*1800);
   }else if(tState==='wait'){
     clearTimeout(tTimer);beep(180,0.2,'sawtooth');tState='idle';$('tapZone').className='tap-zone tz-idle';$('tapZone').textContent='Çok Erken! Tekrar Dokun';
   }else if(tState==='now'){
@@ -436,7 +502,7 @@ let cRound=1;
 function startStage2(){show('s2');$('stepTxt').textContent='2 / 8';eyeScore=0;cRound=1;nextColorRound();}
 function nextColorRound(){
   $('cRound').textContent=cRound;const g=$('cGrid');g.innerHTML='';
-  const h=Math.floor(Math.random()*360),l=45,diff=18-(cRound*4),odd=Math.floor(Math.random()*9);
+  const h=Math.floor(rng()*360),l=45,diff=18-(cRound*4),odd=Math.floor(rng()*9);
   for(let i=0;i<9;i++){
     const d=document.createElement('div');d.className='c-tile';d.style.background=`hsl(${h},75%,${i===odd?l+diff:l}%)`;
     d.onclick=()=>{if(i===odd){eyeScore++;beep(700,0.1)}else beep(220,0.15,'sawtooth');if(cRound<3){cRound++;nextColorRound();}else startStage3();};
@@ -446,7 +512,7 @@ function nextColorRound(){
 
 let targetCode='';
 function startStage3(){
-  show('s3');$('stepTxt').textContent='3 / 8';targetCode=String(Math.floor(100000+Math.random()*900000));
+  show('s3');$('stepTxt').textContent='3 / 8';targetCode=String(Math.floor(100000+rng()*900000));
   $('memNum').style.display='block';$('memNum').textContent=targetCode;$('memInputWrap').style.display='none';$('memInp').value='';
   $('memSub').textContent='6 haneli sayıyı aklında tut (3 saniye)...';
   setTimeout(()=>{$('memNum').style.display='none';$('memInputWrap').style.display='block';$('memSub').textContent='Az önce gördüğün 6 haneli sayıyı yaz:';$('memInp').focus();},3000);
@@ -456,7 +522,6 @@ $('memOkBtn').onclick=()=>{
   memScore=val===targetCode?100:val.slice(0,3)===targetCode.slice(0,3)?50:0;
   beep(memScore>0?720:220,0.15);startStage4();
 };
-
 let mIdx=1,mTimer=null,mSec=10;
 function startStage4(){
   show('s4');$('stepTxt').textContent='4 / 8';mathScore=0;mIdx=1;mSec=10;$('mathTime').textContent=mSec;
@@ -466,9 +531,9 @@ function startStage4(){
 }
 function nextMathQ(){
   $('mathIdx').textContent=mIdx;
-  const a=Math.floor(11+Math.random()*18),b=Math.floor(7+Math.random()*16),ans=a+b;
+  const a=Math.floor(11+rng()*18),b=Math.floor(7+rng()*16),ans=a+b;
   $('mathQ').textContent=`${a} + ${b} = ?`;
-  const opts=[ans,ans+2,ans-3,ans+10].sort(()=>Math.random()-.5);
+  const opts=[ans,ans+2,ans-3,ans+10].sort(()=>rng()-.5);
   const box=$('mathOpts');box.innerHTML='';
   opts.forEach(v=>{
     const bBtn=document.createElement('button');bBtn.className='opt-btn';bBtn.textContent=v;
@@ -482,9 +547,9 @@ const colors=[{n:'KIRMIZI',c:'#ef4444'},{n:'MAVİ',c:'#3b82f6'},{n:'YEŞİL',c:'
 function startStage5(){show('s5');$('stepTxt').textContent='5 / 8';stroopScore=0;stIdx=1;nextStroop();}
 function nextStroop(){
   $('stIdx').textContent=stIdx;
-  const wordObj=colors[Math.floor(Math.random()*4)];
-  let inkObj=colors[Math.floor(Math.random()*4)];
-  while(inkObj.n===wordObj.n)inkObj=colors[Math.floor(Math.random()*4)];
+  const wordObj=colors[Math.floor(rng()*4)];
+  let inkObj=colors[Math.floor(rng()*4)];
+  while(inkObj.n===wordObj.n)inkObj=colors[Math.floor(rng()*4)];
   const wEl=$('stroopWord');wEl.textContent=wordObj.n;wEl.style.color=inkObj.c;
   const box=$('stroopOpts');box.innerHTML='';
   colors.forEach(col=>{
@@ -506,7 +571,7 @@ const patterns=[
 let selPatterns=[];
 function startStage6(){
   show('s6');$('stepTxt').textContent='6 / 8';patScore=0;patIdx=1;
-  selPatterns=[...patterns].sort(()=>Math.random()-.5).slice(0,3);
+  selPatterns=[...patterns].sort(()=>rng()-.5).slice(0,3);
   nextPattern();
 }
 function nextPattern(){
@@ -514,7 +579,7 @@ function nextPattern(){
   const cur=selPatterns[patIdx-1];
   $('patQ').textContent=cur.q;
   const box=$('patOpts');box.innerHTML='';
-  [...cur.o].sort(()=>Math.random()-.5).forEach(v=>{
+  [...cur.o].sort(()=>rng()-.5).forEach(v=>{
     const bBtn=document.createElement('button');bBtn.className='opt-btn';bBtn.textContent=v;
     bBtn.onclick=()=>{if(v===cur.a){patScore++;beep(780,0.1)}else beep(220,0.15,'sawtooth');if(patIdx<3){patIdx++;nextPattern();}else startStage7();};
     box.appendChild(bBtn);
@@ -526,7 +591,7 @@ function startStage7(){
   show('s7');$('stepTxt').textContent='7 / 8';matScore=0;matClicks=0;matReady=false;
   $('matSub').textContent='Mavi yanan 5 kutuyu aklında tut (2.2 saniye)...';
   const g=$('matGrid');g.innerHTML='';
-  const idxs=[...Array(16).keys()].sort(()=>Math.random()-.5);
+  const idxs=[...Array(16).keys()].sort(()=>rng()-.5);
   matTargets=idxs.slice(0,5);
   for(let i=0;i<16;i++){
     const d=document.createElement('div');
@@ -554,8 +619,8 @@ function startStage8(){show('s8');$('stepTxt').textContent='8 / 8';dirScore=0;di
 function nextDir(){
   $('dirIdx').textContent=dirIdx;
   const keys=['UP','DOWN','LEFT','RIGHT'];
-  curDir=keys[Math.floor(Math.random()*4)];
-  curInvert=Math.random()<0.55;
+  curDir=keys[Math.floor(rng()*4)];
+  curInvert=rng()<0.55;
   const rEl=$('dirRule');
   rEl.textContent=curInvert?'⚠️ TERSİNE BAS!':'✅ AYNISINA BAS!';
   rEl.style.background=curInvert?'#b91c1c':'#15803d';
@@ -586,14 +651,35 @@ function calcFinal(){
   finalIqVal=Math.max(100,Math.min(260,iq));
   finalAgeVal=Math.max(14,Math.min(55,Math.round(50-(finalIqVal-100)*0.22)));
 
+  if(isDaily){
+    const todayKey=new Date().toDateString();
+    if(localStorage.getItem('ba_last_daily')!==todayKey){
+      streak++;localStorage.setItem('ba_streak',streak);
+      localStorage.setItem('ba_last_daily',todayKey);
+      $('streakTxt').textContent=streak;
+    }
+  }
+
   myLastEntry={name:pName,city:pCity,iq:finalIqVal,sec:totalSec,ref:refMs};
   board=board.filter(x=>x.name!==pName);
   board.push(myLastEntry);
   addCityScore(pCity,finalIqVal);
-  localStorage.setItem('ba_board_v5',JSON.stringify(board));
+  localStorage.setItem('ba_board_v6',JSON.stringify(board));
   renderLb('resLb');renderLb('homeLb');
 
+  fireConfetti();
   beep(523,0.1);setTimeout(()=>beep(659,0.1),110);setTimeout(()=>beep(784,0.22),220);
+
+  if(rivalData){
+    const won=finalIqVal>rivalData.iq||(finalIqVal===rivalData.iq&&totalSec<rivalData.sec);
+    $('duelCard').style.display='block';
+    $('duelTitle').textContent=won?'🏆 DÜELLOYU KAZANDIN!':'😤 DÜELLOYU KAYBETTİN!';
+    $('duelTitle').style.color=won?'var(--ok)':'var(--bad)';
+    $('duelVs').innerHTML=`
+      <div><b>${pName}</b><div style="color:var(--ok);font-weight:900">${finalIqVal} IQ</div><small>${totalSec} sn</small></div>
+      <div style="font-weight:900;color:var(--wrn)">VS</div>
+      <div><b>${rivalData.name}</b><div style="color:var(--pri);font-weight:900">${rivalData.iq} IQ</div><small>${rivalData.sec} sn</small></div>`;
+  }else{$('duelCard').style.display='none';}
 
   const rankPos=[...board].sort((a,b)=>b.iq-a.iq||a.sec-b.sec).findIndex(x=>x.name===pName)+1;
   const cityRank=getSortedCities().findIndex(x=>x.name===pCity)+1;
@@ -610,8 +696,8 @@ function calcFinal(){
   $('stMD').textContent=(matScore+dirScore)+'/9';
 
   $('waBtn').onclick=()=>{
-    const shareUrl=`${location.origin}${location.pathname}?rakip=${encodeURIComponent(pName)}&sehir=${encodeURIComponent(pCity)}&iq=${finalIqVal}&sure=${totalSec}&ref=${refMs}`;
-    const t=encodeURIComponent(`🧠 Beyin Arenası 8 Aşamalı Türkiye Liginde ${finalIqVal} IQ ile ${rankPos}. sıraya girdim ve ${pCity} şehrini ${cityRank}. sıraya taşıdım!\nBakalım beni geçebilecek misin:\n${shareUrl}`);
+    const shareUrl=`${location.origin}${location.pathname}?rakip=${encodeURIComponent(pName)}&sehir=${encodeURIComponent(pCity)}&iq=${finalIqVal}&sure=${totalSec}&ref=${refMs}&seed=${currentRunSeed}`;
+    const t=encodeURIComponent(`⚔️ Beyin Arenası Düellosunda ${finalIqVal} IQ (${totalSec} sn) yaptım! Birebir aynı 8 soruyu çözüp beni geçebilecek misin:\n${shareUrl}`);
     window.open('https://wa.me');
   };
 }
