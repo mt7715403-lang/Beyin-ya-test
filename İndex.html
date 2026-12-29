@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Beyin Yaşın Kaç? • 30 Saniyelik Refleks & Zeka Meydan Okuması</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--txt:#f8fafc;--mut:#94a3b8;--pri:#3b82f6;--ok:#22c55e;--bad:#ef4444;--wrn:#f59e0b;--brd:#334155}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;user-select:none}
+body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
+.wrap{max-width:520px;width:100%;margin:0 auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--brd)}
+.logo{font-size:1.2rem;font-weight:800}.logo b{color:var(--pri)}
+.step-badge{background:#172554;color:#93c5fd;padding:5px 12px;border-radius:99px;font-size:.8rem;font-weight:700}
+.box{background:var(--card);border:1px solid var(--brd);border-radius:20px;padding:22px;margin-top:18px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+h1{font-size:1.55rem;margin:0 0 10px;line-height:1.25}
+p{color:var(--mut);font-size:.95rem;line-height:1.5;margin:0 0 18px}
+.go{width:100%;padding:15px;border-radius:14px;border:none;background:var(--pri);color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;margin-top:8px}
+.go:active{transform:scale(.98)}
+.wa{width:100%;padding:15px;border-radius:14px;border:none;background:var(--ok);color:#fff;font-size:1.02rem;font-weight:800;cursor:pointer;margin-top:10px}
+.tap-zone{height:220px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.35rem;font-weight:800;cursor:pointer;margin:12px 0;transition:background .1s}
+.tz-wait{background:#b91c1c;color:#fff}
+.tz-now{background:#16a34a;color:#fff}
+.tz-idle{background:#0b1120;border:2px dashed var(--brd);color:var(--mut)}
+.color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.c-tile{height:76px;border-radius:14px;cursor:pointer}
+.num-box{font-size:2.4rem;font-weight:900;letter-spacing:6px;background:#0b1120;padding:22px;border-radius:16px;margin:16px 0;border:1px solid var(--brd)}
+.inp{width:100%;padding:14px;border-radius:12px;border:2px solid var(--pri);background:#0b1120;color:#fff;font-size:1.4rem;text-align:center;font-weight:800;letter-spacing:4px;outline:none}
+.age-num{font-size:4.2rem;font-weight:900;color:var(--ok);line-height:1;margin:8px 0}
+.stat-row{display:flex;gap:8px;margin:16px 0}
+.stat{flex:1;background:#0b1120;padding:10px;border-radius:12px;border:1px solid var(--brd)}
+.stat small{color:var(--mut);font-size:.75rem;display:block}
+.stat b{font-size:1rem;margin-top:3px;display:block}
+footer{text-align:center;padding:18px;color:var(--mut);font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">🧠 Beyin <b>Yaşı</b></div>
+  <div class="step-badge" id="stepTxt">Hazır</div>
+</header>
+
+<div class="box" id="sStart">
+  <div style="font-size:3rem;margin-bottom:8px">⚡</div>
+  <h1>Beyin Yaşın Gerçekte Kaç?</h1>
+  <p>30 saniyelik 3 aşamalı <b>Refleks, Göz Keskinliği ve Hafıza</b> testini tamamla; Türkiye ortalamasıyla kendini kıyasla!</p>
+  <button class="go" id="startBtn">🚀 Testi Başlat</button>
+</div>
+<div class="box" id="s1" style="display:none">
+  <h2 style="margin:0 0 6px">1. Aşama: Refleks Hızı</h2>
+  <p style="margin-bottom:8px">Kırmızı kutu <b>YEŞİL</b> olduğu anda ekrana dokun!</p>
+  <div class="tap-zone tz-idle" id="tapZone">Başlamak İçin Dokun</div>
+  <div id="r1Info" style="font-weight:700;color:var(--wrn)"></div>
+</div>
+
+<div class="box" id="s2" style="display:none">
+  <h2 style="margin:0 0 6px">2. Aşama: Kartal Gözü</h2>
+  <p style="margin-bottom:4px">Farklı tondaki kutuyu bul! (<span id="cRound">1</span>/3)</p>
+  <div class="color-grid" id="cGrid"></div>
+</div>
+
+<div class="box" id="s3" style="display:none">
+  <h2 style="margin:0 0 6px">3. Aşama: Anlık Hafıza</h2>
+  <p id="memSub">Ekrandaki 6 haneli sayıyı aklında tut (3 saniye)...</p>
+  <div class="num-box" id="memNum">------</div>
+  <div id="memInputWrap" style="display:none">
+    <input id="memInp" type="number" class="inp" placeholder="Sayıyı yaz">
+    <button class="go" id="memOkBtn">✅ Sonucu Gör</button>
+  </div>
+</div>
+
+<div class="box" id="sRes" style="display:none">
+  <div style="font-size:.9rem;font-weight:700;color:var(--mut)">HESAPLANAN BEYİN YAŞIN</div>
+  <div class="age-num" id="finalAge">21</div>
+  <div id="rankTxt" style="font-weight:700;color:var(--pri);margin-bottom:10px"></div>
+  <div class="stat-row">
+    <div class="stat"><small>Refleks</small><b id="stRef">-</b></div>
+    <div class="stat"><small>Göz Keskinliği</small><b id="stEye">-</b></div>
+    <div class="stat"><small>Hafıza</small><b id="stMem">-</b></div>
+  </div>
+  <button class="wa" id="waBtn">📲 Arkadaşına Meydan Oku (WhatsApp)</button>
+  <button class="go" id="retryBtn" style="background:#334155">🔄 Tekrar Dene</button>
+</div>
+</div>
+
+<footer>
+  <div>Beyin Yaşı & Refleks Meydan Okuması • Ücretsiz<br><b>Yapan: Mehmet Tekin</b></div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const show=id=>['sStart','s1','s2','s3','sRes'].forEach(x=>$(x).style.display=x===id?'block':'none');
+
+let refMs=400,eyeScore=0,memScore=0,tState='idle',tTimer=null,tStart=0;
+
+$('startBtn').onclick=()=>{
+  show('s1');$('stepTxt').textContent='Aşama 1 / 3';
+  tState='idle';$('tapZone').className='tap-zone tz-idle';$('tapZone').textContent='Başlamak İçin Dokun';$('r1Info').textContent='';
+};
+
+$('tapZone').onclick=()=>{
+  if(tState==='idle'){
+    tState='wait';$('tapZone').className='tap-zone tz-wait';$('tapZone').textContent='BEKLE...';$('r1Info').textContent='';
+    tTimer=setTimeout(()=>{tState='now';tStart=performance.now();$('tapZone').className='tap-zone tz-now';$('tapZone').textContent='ŞİMDİ DOKUN!'},1500+Math.random()*2200);
+  }else if(tState==='wait'){
+    clearTimeout(tTimer);tState='idle';$('tapZone').className='tap-zone tz-idle';$('tapZone').textContent='Çok Erken! Tekrar Dokun';
+  }else if(tState==='now'){
+    refMs=Math.round(performance.now()-tStart);tState='done';
+    $('tapZone').className='tap-zone tz-idle';$('tapZone').textContent=`⚡ ${refMs} ms!`;
+    $('r1Info').textContent=refMs<260?'İnanılmaz hız!':refMs<350?'Gayet iyi refleks!':'Biraz yorgun gibisin :)';
+    setTimeout(startStage2,1100);
+  }
+};
+
+let cRound=1;
+function startStage2(){
+  show('s2');$('stepTxt').textContent='Aşama 2 / 3';eyeScore=0;cRound=1;nextColorRound();
+}
+function nextColorRound(){
+  $('cRound').textContent=cRound;
+  const g=$('cGrid');g.innerHTML='';
+  const h=Math.floor(Math.random()*360),l=45,diff=18-(cRound*4);
+  const odd=Math.floor(Math.random()*9);
+  for(let i=0;i<9;i++){
+    const d=document.createElement('div');d.className='c-tile';
+    d.style.background=`hsl(${h},75%,${i===odd?l+diff:l}%)`;
+    d.onclick=()=>{
+      if(i===odd)eyeScore++;
+      if(cRound<3){cRound++;nextColorRound();}else startStage3();
+    };
+    g.appendChild(d);
+  }
+}
+
+let targetCode='';
+function startStage3(){
+  show('s3');$('stepTxt').textContent='Aşama 3 / 3';
+  targetCode=String(Math.floor(100000+Math.random()*900000));
+  $('memNum').style.display='block';$('memNum').textContent=targetCode;
+  $('memInputWrap').style.display='none';$('memInp').value='';
+  $('memSub').textContent='6 haneli sayıyı aklında tut (3 saniye)...';
+  setTimeout(()=>{
+    $('memNum').style.display='none';$('memInputWrap').style.display='block';
+    $('memSub').textContent='Az önce gördüğün 6 haneli sayıyı yaz:';$('memInp').focus();
+  },3000);
+}
+
+$('memOkBtn').onclick=()=>{
+  const val=$('memInp').value.trim();
+  memScore=val===targetCode?100:val.slice(0,3)===targetCode.slice(0,3)?50:0;
+  calcFinal();
+};
+
+function calcFinal(){
+  show('sRes');$('stepTxt').textContent='Sonuç';
+  let age=28;
+  if(refMs<230)age-=7;else if(refMs<290)age-=4;else if(refMs>420)age+=6;
+  age-=(eyeScore*2);
+  if(memScore===100)age-=5;else if(memScore===0)age+=5;
+  age=Math.max(16,Math.min(58,age));
+  const pct=Math.max(15,Math.min(98,100-age));
+  $('finalAge').textContent=age;
+  $('rankTxt').textContent=`🔥 Türkiye'deki kullanıcıların %${pct}'inden daha keskin zihin!`;
+  $('stRef').textContent=refMs+' ms';
+  $('stEye').textContent=eyeScore+'/3';
+  $('stMem').textContent=memScore===100?'Tam İsabet':memScore===50?'Kısmi':'Kaçırdın';
+  $('waBtn').onclick=()=>{
+    const t=encodeURIComponent(`🧠 30 saniyelik testte Beyin Yaşım ${age} çıktı! (Refleks: ${refMs} ms). Bakalım senin beyin yaşın kaç çıkacak, meydan okuyorum:\n${location.href}`);
+    window.open(`https://wa.me{t}`,'_blank');
+  };
+}
+$('retryBtn').onclick=()=>$('startBtn').click();
+</script>
+</body>
+</html>
