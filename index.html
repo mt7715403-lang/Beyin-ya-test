@@ -1,22 +1,409 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Beyin Arenası • 81 İl Türkiye IQ & Hız Ligi</title>
+<style>
+:root{--bg:#0b1120;--card:#1e293b;--txt:#f8fafc;--mut:#94a3b8;--pri:#3b82f6;--ok:#22c55e;--bad:#ef4444;--wrn:#f59e0b;--brd:#334155}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;user-select:none}
+body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
+.wrap{max-width:520px;width:100%;margin:0 auto;padding:15px}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--brd);gap:8px}
+.logo{font-size:1.18rem;font-weight:800}.logo b{color:var(--pri)}
+.h-right{display:flex;gap:6px;align-items:center}
+.snd-btn{background:var(--card);border:1px solid var(--brd);color:var(--txt);padding:6px 10px;border-radius:10px;font-weight:700;cursor:pointer}
+.step-badge{background:#172554;color:#93c5fd;padding:6px 12px;border-radius:99px;font-size:.78rem;font-weight:700}
+.box{background:var(--card);border:1px solid var(--brd);border-radius:20px;padding:18px;margin-top:14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:1.4rem;margin:0 0 8px;line-height:1.25}
+p{color:var(--mut);font-size:.89rem;line-height:1.45;margin:0 0 12px}
+.rival-banner{display:none;background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff;padding:10px 12px;border-radius:12px;font-size:.85rem;font-weight:700;margin-bottom:12px}
+.inp-row{display:flex;gap:8px;margin-bottom:10px}
+.name-inp{flex:1.6;padding:12px;border-radius:12px;border:2px solid var(--brd);background:#0f172a;color:#fff;font-size:.96rem;font-weight:700;outline:none;min-width:0}
+.city-sel{flex:1.4;padding:12px 8px;border-radius:12px;border:2px solid var(--brd);background:#0f172a;color:#fff;font-size:.9rem;font-weight:700;outline:none;min-width:0}
+.name-inp:focus,.city-sel:focus{border-color:var(--pri)}
+.go{width:100%;padding:14px;border-radius:13px;border:none;background:var(--pri);color:#fff;font-size:1.02rem;font-weight:800;cursor:pointer;margin-top:4px}
+.wa{width:100%;padding:14px;border-radius:13px;border:none;background:var(--ok);color:#fff;font-size:1rem;font-weight:800;cursor:pointer;margin-top:8px}
+.st-btn{width:100%;padding:13px;border-radius:13px;border:none;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;font-size:.96rem;font-weight:800;cursor:pointer;margin-top:8px}
+.tap-zone{height:190px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;cursor:pointer;margin:10px 0}
+.tz-wait{background:#b91c1c;color:#fff}.tz-now{background:#16a34a;color:#fff}.tz-idle{background:#0f172a;border:2px dashed var(--brd);color:var(--mut)}
+.color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.c-tile{height:70px;border-radius:13px;cursor:pointer}
+.num-box{font-size:2.1rem;font-weight:900;letter-spacing:5px;background:#0f172a;padding:18px;border-radius:15px;margin:14px 0;border:1px solid var(--brd)}
+.inp{width:100%;padding:13px;border-radius:12px;border:2px solid var(--pri);background:#0f172a;color:#fff;font-size:1.35rem;text-align:center;font-weight:800;letter-spacing:3px;outline:none}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opt-btn{padding:14px;border-radius:13px;border:1px solid var(--brd);background:#0f172a;color:#fff;font-size:1.12rem;font-weight:800;cursor:pointer}
+.stroop-word{font-size:2.5rem;font-weight:900;padding:20px;background:#0f172a;border-radius:16px;margin:14px 0;border:1px solid var(--brd);letter-spacing:2px}
+.iq-num{font-size:3.5rem;font-weight:900;color:var(--ok);line-height:1;margin:6px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.stat{background:#0f172a;padding:9px 6px;border-radius:11px;border:1px solid var(--brd)}
+.stat small{color:var(--mut);font-size:.72rem;display:block}
+.stat b{font-size:.9rem;margin-top:3px;display:block}
+.lb-box{background:#0f172a;border:1px solid var(--brd);border-radius:16px;padding:12px;margin-top:14px;text-align:left}
+.lb-tabs{display:flex;gap:5px;margin-bottom:10px}
+.lb-tab{flex:1;background:var(--card);border:1px solid var(--brd);color:var(--mut);padding:7px 4px;border-radius:9px;font-size:.75rem;font-weight:800;cursor:pointer;text-align:center}
+.lb-tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;text-align:center}
+.pod{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:8px 4px;cursor:pointer}
+.pod-1{border-color:#f59e0b;background:linear-gradient(180deg,rgba(245,158,11,.15),var(--card))}
+.pod-2{border-color:#94a3b8}.pod-3{border-color:#b45309}
+.lb-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:10px;font-size:.84rem;border-bottom:1px solid #1e293b;cursor:pointer}
+.lb-me{background:#172554!important;border:1px solid var(--pri)!important}
+.tier{font-size:.68rem;padding:2px 6px;border-radius:6px;font-weight:800;background:#1e293b;color:#93c5fd;margin-left:4px}
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99;align-items:center;justify-content:center;padding:16px}
+.mdl{background:var(--card);border:1px solid var(--pri);border-radius:18px;padding:20px;max-width:350px;width:100%;text-align:center}
+footer{text-align:center;padding:16px;color:var(--mut);font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">🧠 Beyin <b>Arenası</b></div>
+  <div class="h-right">
+    <button class="snd-btn" id="sndBtn">🔊</button>
+    <div class="step-badge" id="stepTxt">Hazır</div>
+  </div>
+</header>
+
+<div class="box" id="sStart">
+  <div class="rival-banner" id="rivalBanner"></div>
+  <h1>81 İl Türkiye IQ & Hız Ligi</h1>
+  <p>5 aşamalı testi tamamla; şehrini temsil ederek canlı liderlik tablosunda yerini al!</p>
+  <div class="inp-row">
+    <input id="playerName" class="name-inp" placeholder="Adın (Örn: Mehmet)" maxlength="15">
+    <select id="playerCity" class="city-sel"></select>
+  </div>
+  <button class="go" id="startBtn">🚀 Arenaya Gir (Süreyi Başlat)</button>
+  <div class="lb-box" id="homeLb"></div>
+</div>
+<div class="box" id="s1" style="display:none">
+  <h2 style="margin:0 0 6px">1/5: Refleks Hızı</h2>
+  <p style="margin-bottom:8px">Kırmızı kutu <b>YEŞİL</b> olduğu an dokun!</p>
+  <div class="tap-zone tz-idle" id="tapZone">Başlamak İçin Dokun</div>
+  <div id="r1Info" style="font-weight:700;color:var(--wrn)"></div>
+</div>
+
+<div class="box" id="s2" style="display:none">
+  <h2 style="margin:0 0 6px">2/5: Kartal Gözü</h2>
+  <p style="margin-bottom:4px">Farklı tondaki kutuyu bul! (<span id="cRound">1</span>/3)</p>
+  <div class="color-grid" id="cGrid"></div>
+</div>
+
+<div class="box" id="s3" style="display:none">
+  <h2 style="margin:0 0 6px">3/5: Anlık Hafıza</h2>
+  <p id="memSub">6 haneli sayıyı aklında tut (3 saniye)...</p>
+  <div class="num-box" id="memNum">------</div>
+  <div id="memInputWrap" style="display:none">
+    <input id="memInp" type="number" class="inp" placeholder="Sayıyı yaz">
+    <button class="go" id="memOkBtn">Devam Et →</button>
+  </div>
+</div>
+
+<div class="box" id="s4" style="display:none">
+  <h2 style="margin:0 0 6px">4/5: Hızlı Matematik</h2>
+  <p>Süre: <b id="mathTime" style="color:var(--wrn)">10</b> sn • Soru: <span id="mathIdx">1</span>/3</p>
+  <div class="num-box" id="mathQ" style="letter-spacing:1px">12 + 15 = ?</div>
+  <div class="opt-grid" id="mathOpts"></div>
+</div>
+
+<div class="box" id="s5" style="display:none">
+  <h2 style="margin:0 0 6px">5/5: Renk Tuzağı</h2>
+  <p>Kelimeye değil, <b>YAZININ RENGİNE</b> bas! (<span id="stIdx">1</span>/4)</p>
+  <div class="stroop-word" id="stroopWord">KIRMIZI</div>
+  <div class="opt-grid" id="stroopOpts"></div>
+</div>
+
+<div class="box" id="sRes" style="display:none">
+  <div style="font-size:.85rem;font-weight:700;color:var(--mut)" id="resHeader">HESAPLANAN IQ SEVİYEN</div>
+  <div class="iq-num" id="finalIq">134 IQ</div>
+  <div id="rankTxt" style="font-weight:700;color:var(--pri);margin-bottom:10px;font-size:.9rem"></div>
+  <div class="stat-grid">
+    <div class="stat"><small>Toplam Süre</small><b id="stSec">-</b></div>
+    <div class="stat"><small>Refleks</small><b id="stRef">-</b></div>
+    <div class="stat"><small>Beyin Yaşı</small><b id="stAge">-</b></div>
+    <div class="stat"><small>Göz</small><b id="stEye">-</b></div>
+    <div class="stat"><small>Hafıza</small><b id="stMem">-</b></div>
+    <div class="stat"><small>Mat + Renk</small><b id="stMR">-</b></div>
+  </div>
+  <div class="lb-box" id="resLb"></div>
+  <button class="st-btn" id="storyBtn">📸 Sıralama Kartını Kaydet (Story / Durum)</button>
+  <button class="wa" id="waBtn">📲 Arkadaşına Meydan Oku (WhatsApp)</button>
+  <button class="go" id="retryBtn" style="background:#334155">🔄 Tekrar Dene</button>
+</div>
+</div>
+
+<div class="mbg" id="pModal"><div class="mdl">
+  <div style="font-size:2.4rem;margin-bottom:4px" id="mMedal">🥇</div>
+  <h3 style="margin:0 0 4px" id="mName">Oyuncu</h3>
+  <div style="color:var(--pri);font-weight:700;font-size:.85rem;margin-bottom:12px" id="mCityTier">İstanbul • Dahi</div>
+  <div class="stat-grid" style="margin:0 0 14px">
+    <div class="stat"><small>IQ Puanı</small><b id="mIq" style="color:var(--ok)">-</b></div>
+    <div class="stat"><small>Süre</small><b id="mSec">-</b></div>
+    <div class="stat"><small>Refleks</small><b id="mRef">-</b></div>
+  </div>
+  <button class="go" id="closePModal" style="margin:0">Kapat</button>
+</div></div>
+
+<footer>
+  <div>Beyin Arenası • 81 İl Türkiye IQ & Hız Ligi<br><b>Yapan: Mehmet Tekin</b></div>
+</footer>
 
 <script>
-// Veritabanından gelen tüm oyuncuları (gerçek + bot) sıralama fonksiyonu
-function siralamayiGuncelle(tumOyuncular, aktifSekme) {
-  let siraliListe = [...tumOyuncular];
-  
-  if (aktifSekme === "iq") {
-    // IQ Seviyesi: Yüksek olan 1. olur
-    siraliListe.sort((a, b) => b.iq - a.iq);
-  } else if (aktifSekme === "sure") {
-    // En Hızlı Süre: Düşük saniye 1. olur (Emir K.'yı geçmek için < 15.2 sn gerekir)
-    siraliListe.sort((a, b) => a.sure - b.sure);
-  } else if (aktifSekme === "refleks") {
-    // En İyi Refleks: Düşük ms 1. olur
-    siraliListe.sort((a, b) => a.refleks - b.refleks);
-  }
-  
-  // İlk 3 kişiyi podyuma (Altın, Gümüş, Bronz), diğerlerini #4, #5 diye aşağıya yazdır
-  podyumuCiz(siraliListe.slice(0, 3));
-  altListeyiCiz(siraliListe.slice(3, 10));
+const $=id=>document.getElementById(id);
+const show=id=>['sStart','s1','s2','s3','s4','s5','sRes'].forEach(x=>$(x).style.display=x===id?'block':'none');
+
+const iller=["Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"];
+const citySel=$('playerCity');
+iller.forEach((il,idx)=>{
+  const plaka=String(idx+1).padStart(2,'0');
+  const opt=document.createElement('option');
+  opt.value=il;opt.textContent=`${plaka} ${il}`;
+  if(il==='İstanbul')opt.selected=true;
+  citySel.appendChild(opt);
+});
+
+let soundOn=true,audioCtx=null;
+$('sndBtn').onclick=()=>{soundOn=!soundOn;$('sndBtn').textContent=soundOn?'🔊':'🔇'};
+function beep(freq,dur=0.12,type='sine'){
+  if(!soundOn)return;
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(0.14,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);
+  }catch(e){}
 }
+
+const getTier=iq=>iq>=140?'Üstün Dahi':iq>=130?'Dahi':iq>=120?'Keskin Zihin':iq>=110?'Hızlı Beyin':'Çaylak';
+const defaultBoard=[
+  {name:'Emir K.',city:'İstanbul',iq:144,sec:15.2,ref:212},
+  {name:'Zeynep A.',city:'Ankara',iq:138,sec:16.5,ref:228},
+  {name:'Kerem T.',city:'İzmir',iq:132,sec:17.9,ref:245},
+  {name:'Elif S.',city:'Bursa',iq:126,sec:19.1,ref:264},
+  {name:'Burak Y.',city:'Antalya',iq:121,sec:20.4,ref:285},
+  {name:'Selin D.',city:'Trabzon',iq:116,sec:21.8,ref:305}
+];
+let board=JSON.parse(localStorage.getItem('ba_board_v2')||'null')||defaultBoard;
+let lbSort='iq',myLastEntry=null;
+
+const urlP=new URLSearchParams(location.search);
+if(urlP.get('rakip')){
+  const rName=urlP.get('rakip'),rIq=+urlP.get('iq')||125,rSec=+urlP.get('sure')||19.0,rCity=urlP.get('sehir')||'İstanbul',rRef=+urlP.get('ref')||260;
+  $('rivalBanner').style.display='block';
+  $('rivalBanner').textContent=`🔥 ${rName} (${rCity}) sana meydan okudu! (${rIq} IQ • ${rSec} sn)`;
+  if(!board.some(x=>x.name===rName&&x.iq===rIq)){board.push({name:rName,city:rCity,iq:rIq,sec:rSec,ref:rRef});}
+}
+
+function getSortedBoard(){
+  return [...board].sort((a,b)=>{
+    if(lbSort==='iq')return b.iq-a.iq||a.sec-b.sec;
+    if(lbSort==='sec')return a.sec-b.sec||b.iq-a.iq;
+    return (a.ref||300)-(b.ref||300)||b.iq-a.iq;
+  });
+}
+
+window.openPlayerCard=idx=>{
+  const p=getSortedBoard()[idx];if(!p)return;
+  const medals=['🥇','🥈','🥉'];
+  $('mMedal').textContent=medals[idx]||`#${idx+1}`;
+  $('mName').textContent=p.name;
+  $('mCityTier').textContent=`📍 ${p.city||'İstanbul'} • ${getTier(p.iq)}`;
+  $('mIq').textContent=`${p.iq} IQ`;
+  $('mSec').textContent=`${p.sec} sn`;
+  $('mRef').textContent=`${p.ref||260} ms`;
+  $('pModal').style.display='flex';
+};
+$('closePModal').onclick=()=>{$('pModal').style.display='none'};
+
+function renderLb(targetId){
+  const sorted=getSortedBoard().slice(0,10);
+  const valTxt=p=>lbSort==='iq'?`${p.iq} IQ`:lbSort==='sec'?`${p.sec} sn`:`${p.ref||260} ms`;
+  const podHtml=sorted.slice(0,3).map((p,i)=>`
+    <div class="pod pod-${i+1}" onclick="openPlayerCard(${i})">
+      <div style="font-size:1.25rem">${['🥇','🥈','🥉'][i]}</div>
+      <div style="font-weight:800;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
+      <div style="font-size:.7rem;color:var(--mut)">${p.city||'İstanbul'}</div>
+      <div style="font-weight:900;font-size:.85rem;color:var(--ok);margin-top:2px">${valTxt(p)}</div>
+    </div>`).join('');
+
+  const rowsHtml=sorted.slice(3).map((p,idx)=>{
+    const realIdx=idx+3;
+    const isMe=myLastEntry&&p.name===myLastEntry.name&&p.iq===myLastEntry.iq;
+    return `<div class="lb-row ${isMe?'lb-me':''}" onclick="openPlayerCard(${realIdx})">
+      <div>
+        <b>#${realIdx+1} ${p.name}</b> <span class="tier">${getTier(p.iq)}</span>
+        <div style="font-size:.73rem;color:var(--mut);margin-top:2px">📍 ${p.city||'İstanbul'} • ${p.sec} sn • ${p.ref||260} ms</div>
+      </div>
+      <strong style="color:var(--ok);font-size:.92rem">${p.iq} IQ</strong>
+    </div>`;
+  }).join('');
+
+  $(targetId).innerHTML=`
+    <div style="margin-bottom:8px"><strong style="font-size:.86rem">🏆 Canlı Sıralama (Detay için dokun)</strong></div>
+    <div class="lb-tabs">
+      <button class="lb-tab ${lbSort==='iq'?'on':''}" onclick="setSort('iq')">🧠 IQ Seviyesi</button>
+      <button class="lb-tab ${lbSort==='sec'?'on':''}" onclick="setSort('sec')">⏱️ En Hızlı Süre</button>
+      <button class="lb-tab ${lbSort==='ref'?'on':''}" onclick="setSort('ref')">⚡ En İyi Refleks</button>
+    </div>
+    <div class="podium">${podHtml}</div>
+    ${rowsHtml}`;
+}
+window.setSort=mode=>{lbSort=mode;renderLb('homeLb');if($('sRes').style.display==='block')renderLb('resLb')};
+renderLb('homeLb');
+
+let pName='Oyuncu',pCity='İstanbul',gameStart=0,totalSec=20,refMs=400,eyeScore=0,memScore=0,mathScore=0,stroopScore=0,tState='idle',tTimer=null,tStart=0;
+
+$('startBtn').onclick=()=>{
+  pName=$('playerName').value.trim()||'Oyuncu';
+  pCity=$('playerCity').value;
+  gameStart=performance.now();
+  beep(520,0.1);show('s1');$('stepTxt').textContent='1 / 5';
+  tState='idle';$('tapZone').className='tap-zone tz-idle';$('tapZone').textContent='Başlamak İçin Dokun';$('r1Info').textContent='';
+};
+
+$('tapZone').onclick=()=>{
+  if(tState==='idle'){
+    tState='wait';$('tapZone').className='tap-zone tz-wait';$('tapZone').textContent='BEKLE...';$('r1Info').textContent='';
+    tTimer=setTimeout(()=>{tState='now';tStart=performance.now();beep(780,0.08);$('tapZone').className='tap-zone tz-now';$('tapZone').textContent='ŞİMDİ DOKUN!'},1300+Math.random()*1800);
+  }else if(tState==='wait'){
+    clearTimeout(tTimer);beep(180,0.2,'sawtooth');tState='idle';$('tapZone').className='tap-zone tz-idle';$('tapZone').textContent='Çok Erken! Tekrar Dokun';
+  }else if(tState==='now'){
+    refMs=Math.round(performance.now()-tStart);tState='done';beep(880,0.15);
+    $('tapZone').className='tap-zone tz-idle';$('tapZone').textContent=`⚡ ${refMs} ms!`;
+    $('r1Info').textContent=refMs<250?'İnanılmaz hız!':refMs<340?'Gayet iyi refleks!':'Biraz yavaş kaldın :)';
+    setTimeout(startStage2,900);
+  }
+};
+
+let cRound=1;
+function startStage2(){show('s2');$('stepTxt').textContent='2 / 5';eyeScore=0;cRound=1;nextColorRound();}
+function nextColorRound(){
+  $('cRound').textContent=cRound;const g=$('cGrid');g.innerHTML='';
+  const h=Math.floor(Math.random()*360),l=45,diff=18-(cRound*4),odd=Math.floor(Math.random()*9);
+  for(let i=0;i<9;i++){
+    const d=document.createElement('div');d.className='c-tile';d.style.background=`hsl(${h},75%,${i===odd?l+diff:l}%)`;
+    d.onclick=()=>{if(i===odd){eyeScore++;beep(700,0.1)}else beep(220,0.15,'sawtooth');if(cRound<3){cRound++;nextColorRound();}else startStage3();};
+    g.appendChild(d);
+  }
+}
+
+let targetCode='';
+function startStage3(){
+  show('s3');$('stepTxt').textContent='3 / 5';targetCode=String(Math.floor(100000+Math.random()*900000));
+  $('memNum').style.display='block';$('memNum').textContent=targetCode;$('memInputWrap').style.display='none';$('memInp').value='';
+  $('memSub').textContent='6 haneli sayıyı aklında tut (3 saniye)...';
+  setTimeout(()=>{$('memNum').style.display='none';$('memInputWrap').style.display='block';$('memSub').textContent='Az önce gördüğün 6 haneli sayıyı yaz:';$('memInp').focus();},3000);
+}
+$('memOkBtn').onclick=()=>{
+  const val=$('memInp').value.trim();
+  memScore=val===targetCode?100:val.slice(0,3)===targetCode.slice(0,3)?50:0;
+  beep(memScore>0?720:220,0.15);startStage4();
+};
+
+let mIdx=1,mTimer=null,mSec=10;
+function startStage4(){
+  show('s4');$('stepTxt').textContent='4 / 5';mathScore=0;mIdx=1;mSec=10;$('mathTime').textContent=mSec;
+  clearInterval(mTimer);
+  mTimer=setInterval(()=>{mSec--;$('mathTime').textContent=mSec;if(mSec<=0){clearInterval(mTimer);startStage5();}},1000);
+  nextMathQ();
+}
+function nextMathQ(){
+  $('mathIdx').textContent=mIdx;
+  const a=Math.floor(11+Math.random()*18),b=Math.floor(7+Math.random()*16),ans=a+b;
+  $('mathQ').textContent=`${a} + ${b} = ?`;
+  const opts=[ans,ans+2,ans-3,ans+10].sort(()=>Math.random()-.5);
+  const box=$('mathOpts');box.innerHTML='';
+  opts.forEach(v=>{
+    const bBtn=document.createElement('button');bBtn.className='opt-btn';bBtn.textContent=v;
+    bBtn.onclick=()=>{if(v===ans){mathScore++;beep(750,0.1)}else beep(220,0.15,'sawtooth');if(mIdx<3){mIdx++;nextMathQ();}else{clearInterval(mTimer);startStage5();}};
+    box.appendChild(bBtn);
+  });
+}
+
+let stIdx=1;
+const colors=[{n:'KIRMIZI',c:'#ef4444'},{n:'MAVİ',c:'#3b82f6'},{n:'YEŞİL',c:'#22c55e'},{n:'SARI',c:'#eab308'}];
+function startStage5(){show('s5');$('stepTxt').textContent='5 / 5';stroopScore=0;stIdx=1;nextStroop();}
+function nextStroop(){
+  $('stIdx').textContent=stIdx;
+  const wordObj=colors[Math.floor(Math.random()*4)];
+  let inkObj=colors[Math.floor(Math.random()*4)];
+  while(inkObj.n===wordObj.n)inkObj=colors[Math.floor(Math.random()*4)];
+  const wEl=$('stroopWord');wEl.textContent=wordObj.n;wEl.style.color=inkObj.c;
+  const box=$('stroopOpts');box.innerHTML='';
+  colors.forEach(col=>{
+    const bBtn=document.createElement('button');bBtn.className='opt-btn';bBtn.textContent=col.n;
+    bBtn.onclick=()=>{if(col.n===inkObj.n){stroopScore++;beep(800,0.1)}else beep(220,0.15,'sawtooth');if(stIdx<4){stIdx++;nextStroop();}else calcFinal();};
+    box.appendChild(bBtn);
+  });
+}
+
+let finalIqVal=120,finalAgeVal=20;
+function calcFinal(){
+  totalSec=+((performance.now()-gameStart)/1000).toFixed(1);
+  show('sRes');$('stepTxt').textContent='Sıralama';
+  let iq=102;
+  if(refMs<230)iq+=14;else if(refMs<290)iq+=9;else if(refMs<360)iq+=4;
+  iq+=(eyeScore*4);
+  if(memScore===100)iq+=12;else if(memScore===50)iq+=6;
+  iq+=(mathScore*5);
+  iq+=(stroopScore*4);
+  if(totalSec<18)iq+=6;else if(totalSec<23)iq+=3;
+  finalIqVal=Math.max(85,Math.min(160,iq));
+  finalAgeVal=Math.max(15,Math.min(58,Math.round(52-(finalIqVal-85)*0.48)));
+
+  myLastEntry={name:pName,city:pCity,iq:finalIqVal,sec:totalSec,ref:refMs};
+  board=board.filter(x=>x.name!==pName);
+  board.push(myLastEntry);
+  localStorage.setItem('ba_board_v2',JSON.stringify(board));
+  renderLb('resLb');renderLb('homeLb');
+
+  beep(523,0.1);setTimeout(()=>beep(659,0.1),110);setTimeout(()=>beep(784,0.22),220);
+
+  const rankPos=[...board].sort((a,b)=>b.iq-a.iq||a.sec-b.sec).findIndex(x=>x.name===pName)+1;
+  $('resHeader').textContent=`${pName.toUpperCase()} (${pCity}) • ${getTier(finalIqVal).toUpperCase()}`;
+  $('finalIq').textContent=`${finalIqVal} IQ`;
+  $('rankTxt').textContent=`🏆 Türkiye Liginde ${rankPos}. Sıraya Yerleştin! (${totalSec} sn)`;
+  $('stSec').textContent=totalSec+' sn';
+  $('stRef').textContent=refMs+' ms';
+  $('stAge').textContent=finalAgeVal+' Yaş';
+  $('stEye').textContent=eyeScore+'/3';
+  $('stMem').textContent=memScore===100?'Tam':memScore===50?'Yarım':'0';
+  $('stMR').textContent=(mathScore+stroopScore)+'/7';
+
+  $('waBtn').onclick=()=>{
+    const shareUrl=`${location.origin}${location.pathname}?rakip=${encodeURIComponent(pName)}&sehir=${encodeURIComponent(pCity)}&iq=${finalIqVal}&sure=${totalSec}&ref=${refMs}`;
+    const t=encodeURIComponent(`🧠 Beyin Arenası 81 İl Türkiye Liginde ${finalIqVal} IQ (${totalSec} sn) ile ${rankPos}. sıraya girdim!\nBakalım beni geçip sıralamada üstüme çıkabilecek misin:\n${shareUrl}`);
+    window.open(`https://wa.me{t}`,'_blank');
+  };
+}
+
+$('storyBtn').onclick=()=>{
+  const c=document.createElement('canvas');c.width=720;c.height=1080;
+  const ctx=c.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,720,1080);g.addColorStop(0,'#0f172a');g.addColorStop(1,'#1e1b4b');
+  ctx.fillStyle=g;ctx.fillRect(0,0,720,1080);
+  ctx.strokeStyle='#3b82f6';ctx.lineWidth=6;ctx.strokeRect(36,36,648,1008);
+  ctx.fillStyle='#93c5fd';ctx.font='bold 34px sans-serif';ctx.textAlign='center';
+  ctx.fillText('🏆 BEYİN ARENASI TÜRKİYE LİGİ',360,130);
+  ctx.fillStyle='#ffffff';ctx.font='bold 44px sans-serif';
+  ctx.fillText(`${pName.toUpperCase()} (${pCity})`,360,215);
+  ctx.fillStyle='#22c55e';ctx.font='bold 150px sans-serif';
+  ctx.fillText(`${finalIqVal} IQ`,360,415);
+  ctx.fillStyle='#f59e0b';ctx.font='bold 36px sans-serif';
+  ctx.fillText(`⏱️ Süre: ${totalSec} sn   •   🏅 ${getTier(finalIqVal)}`,360,505);
+  ctx.fillStyle='#f8fafc';ctx.font='bold 30px sans-serif';
+  ctx.fillText(`⚡ Refleks: ${refMs} ms   •   🧠 Beyin Yaşı: ${finalAgeVal}`,360,595);
+  ctx.fillText(`👁️ Göz: ${eyeScore}/3   •   🧮 Mat+Renk: ${mathScore+stroopScore}/7`,360,655);
+  ctx.fillStyle='#3b82f6';ctx.fillRect(110,770,500,80);
+  ctx.fillStyle='#ffffff';ctx.font='bold 30px sans-serif';
+  ctx.fillText('Beni Geçebilir Misin? Test Et!',360,820);
+  ctx.fillStyle='#64748b';ctx.font='24px sans-serif';
+  ctx.fillText('Yapan: Mehmet Tekin',360,990);
+  const a=document.createElement('a');a.download=`beyin-arenasi-${finalIqVal}iq.png`;a.href=c.toDataURL('image/png');a.click();
+};
+
+$('retryBtn').onclick=()=>$('startBtn').click();
 </script>
+</body>
+</html>
